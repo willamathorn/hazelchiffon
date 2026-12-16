@@ -20,14 +20,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
 void divisor_count() {
     int n = 36;
     int count = 0;
@@ -55,12 +47,12 @@ int main() {
     mod_cycle();
     sum_squares();
     geometric_sum();
-    count_multiples();
     divisor_count();
     gcd_triple();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
 }
