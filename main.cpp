@@ -53,6 +53,25 @@ void balanced_sum() {
     (void)balanced;
 }
 
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -66,9 +85,12 @@ int main() {
     gcd_triple();
     count_multiples();
     balanced_sum();
+    vector_reverse();
+    swap_values();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
