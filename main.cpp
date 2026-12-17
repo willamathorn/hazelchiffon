@@ -64,6 +64,23 @@ void swap_values() {
     (void)b;
 }
 
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
+void is_prime() {
+    int n = 97;
+    bool prime = (n > 1);
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) { prime = false; break; }
+    }
+    (void)prime;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -78,9 +95,12 @@ int main() {
     balanced_sum();
     vector_reverse();
     swap_values();
+    count_multiples();
+    is_prime();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
