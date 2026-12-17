@@ -81,6 +81,20 @@ void is_prime() {
     (void)prime;
 }
 
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -97,9 +111,12 @@ int main() {
     swap_values();
     count_multiples();
     is_prime();
+    leading_zeros();
+    merge_text();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
