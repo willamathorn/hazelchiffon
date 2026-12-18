@@ -95,6 +95,25 @@ void merge_text() {
     (void)joined;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -113,9 +132,12 @@ int main() {
     is_prime();
     leading_zeros();
     merge_text();
+    parity_count();
+    center_digit();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
