@@ -114,6 +114,20 @@ void center_digit() {
     (void)center;
 }
 
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -134,9 +148,12 @@ int main() {
     merge_text();
     parity_count();
     center_digit();
+    power_of_two();
+    sum_odds();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
