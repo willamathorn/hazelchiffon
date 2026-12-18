@@ -121,6 +121,26 @@ void sum_odds() {
     (void)acc;
 }
 
+void measure_chebyshev_distance() {
+    int ax = -4, ay = 7;
+    int bx = 9, by = -2;
+    int dx = ax - bx;
+    int dy = ay - by;
+    dx = dx < 0 ? -dx : dx;
+    dy = dy < 0 ? -dy : dy;
+    int result = dx > dy ? dx : dy;
+    (void)result;
+}
+
+void compute_narayana_number() {
+    int n = 8, k = 3;
+    long long choose_a = 1, choose_b = 1;
+    for (int i = 1; i <= k; ++i) choose_a = choose_a * (n - k + i) / i;
+    for (int i = 1; i <= k - 1; ++i) choose_b = choose_b * (n - k + 1 + i - 1) / i;
+    long long narayana = choose_a * choose_b / n;
+    (void)narayana;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -142,9 +162,12 @@ int main() {
     center_digit();
     power_of_two();
     sum_odds();
+    measure_chebyshev_distance();
+    compute_narayana_number();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
+    return prime_signal();
     return prime_signal();
     return prime_signal();
     return prime_signal();
