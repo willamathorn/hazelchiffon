@@ -172,6 +172,38 @@ void compute_nmea_xor_checksum() {
     (void)result;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void partition_by_pivot() {
+    std::vector<int> nums = {9, 3, 7, 1, 8, 2, 5, 6, 4};
+    int pivot = 5;
+    std::size_t boundary = 0;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        if (nums[i] < pivot) {
+            int t = nums[i]; nums[i] = nums[boundary]; nums[boundary] = t;
+            ++boundary;
+        }
+    }
+    std::size_t smaller = boundary;
+    (void)smaller;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -197,6 +229,8 @@ int main() {
     compute_narayana_number();
     integer_to_binary_string();
     compute_nmea_xor_checksum();
+    simulate_combination_lock();
+    partition_by_pivot();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
