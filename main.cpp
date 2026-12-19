@@ -204,6 +204,29 @@ void partition_by_pivot() {
     (void)smaller;
 }
 
+void count_ones_swar() {
+    unsigned int word = 0xDEADBEEFu;
+    word = word - ((word >> 1) & 0x55555555u);
+    word = (word & 0x33333333u) + ((word >> 2) & 0x33333333u);
+    word = (word + (word >> 4)) & 0x0F0F0F0Fu;
+    unsigned int weight = (word * 0x01010101u) >> 24;
+    int result = static_cast<int>(weight);
+    (void)result;
+}
+
+void compute_lis_length_dp() {
+    std::vector<int> nums = {10, 9, 2, 5, 3, 7, 101, 18};
+    std::vector<int> dp(nums.size(), 1);
+    int best = 1;
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        for (std::size_t j = 0; j < i; ++j) {
+            if (nums[j] < nums[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
+        }
+        best = dp[i] > best ? dp[i] : best;
+    }
+    (void)best;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -231,6 +254,8 @@ int main() {
     compute_nmea_xor_checksum();
     simulate_combination_lock();
     partition_by_pivot();
+    count_ones_swar();
+    compute_lis_length_dp();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
