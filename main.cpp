@@ -227,6 +227,28 @@ void compute_lis_length_dp() {
     (void)best;
 }
 
+void count_runs_above_mean() {
+    std::vector<double> series = {1, 5, 6, 2, 3, 7, 8, 9, 1, 4};
+    double mean = 0.0;
+    for (double s : series) mean += s;
+    mean /= static_cast<double>(series.size());
+    int runs = 0;
+    bool in_run = false;
+    for (double s : series) {
+        if (s > mean && !in_run) ++runs;
+        in_run = s > mean;
+    }
+    (void)runs;
+}
+
+void compute_dot_product_int() {
+    std::vector<long long> a = {2, -3, 5, 7};
+    std::vector<long long> b = {4, 1, -2, 3};
+    long long dot = 0;
+    for (std::size_t i = 0; i < a.size(); ++i) dot += a[i] * b[i];
+    (void)dot;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -256,6 +278,8 @@ int main() {
     partition_by_pivot();
     count_ones_swar();
     compute_lis_length_dp();
+    count_runs_above_mean();
+    compute_dot_product_int();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
