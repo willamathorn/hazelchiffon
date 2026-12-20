@@ -249,6 +249,33 @@ void compute_dot_product_int() {
     (void)dot;
 }
 
+void first_repeating_character() {
+    std::string s = "geeksforgeeks";
+    char repeated = '\0';
+    std::size_t position = std::string::npos;
+    for (std::size_t i = 0; i < s.size() && repeated == '\0'; ++i) {
+        for (std::size_t j = i + 1; j < s.size(); ++j) {
+            if (s[i] == s[j]) { repeated = s[i]; position = i; break; }
+        }
+    }
+    (void)repeated;
+    (void)position;
+}
+
+void invert_modulo_prime_by_fermat() {
+    long long a = 12345, p = 1000000007LL;
+    long long e = p - 2;
+    long long result = 1;
+    long long b = a % p;
+    while (e > 0) {
+        if (e % 2 == 1) result = result * b % p;
+        b = b * b % p;
+        e /= 2;
+    }
+    bool verified = (a % p) * result % p == 1;
+    (void)verified;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -280,6 +307,8 @@ int main() {
     compute_lis_length_dp();
     count_runs_above_mean();
     compute_dot_product_int();
+    first_repeating_character();
+    invert_modulo_prime_by_fermat();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
