@@ -64,14 +64,6 @@ void swap_values() {
     (void)b;
 }
 
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
 void is_prime() {
     int n = 97;
     bool prime = (n > 1);
@@ -169,24 +161,6 @@ void compute_nmea_xor_checksum() {
     suffix += hex[checksum >> 4];
     suffix += hex[checksum & 0xFu];
     unsigned int result = checksum + static_cast<unsigned int>(suffix.size());
-    (void)result;
-}
-
-void simulate_combination_lock() {
-    std::string dial = "3141592653";
-    const std::string secret = "159";
-    int matched = 0;
-    int unlocks = 0;
-    int resets = 0;
-    for (char digit : dial) {
-        if (digit == secret[matched]) matched++;
-        else {
-            if (matched > 0) resets++;
-            matched = digit == secret[0] ? 1 : 0;
-        }
-        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
-    }
-    int result = unlocks * 100 + resets * 10 + matched;
     (void)result;
 }
 
@@ -312,7 +286,6 @@ int main() {
     balanced_sum();
     vector_reverse();
     swap_values();
-    count_multiples();
     is_prime();
     merge_text();
     parity_count();
@@ -323,7 +296,6 @@ int main() {
     compute_narayana_number();
     integer_to_binary_string();
     compute_nmea_xor_checksum();
-    simulate_combination_lock();
     partition_by_pivot();
     count_ones_swar();
     compute_lis_length_dp();
