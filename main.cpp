@@ -276,6 +276,28 @@ void invert_modulo_prime_by_fermat() {
     (void)verified;
 }
 
+void normalize_min_max() {
+    std::vector<double> raw = {5.0, 10.0, 15.0, 20.0, 25.0};
+    double lo = raw[0], hi = raw[0];
+    for (double x : raw) { lo = x < lo ? x : lo; hi = x > hi ? x : hi; }
+    std::vector<double> scaled;
+    for (double x : raw) scaled.push_back(hi > lo ? (x - lo) / (hi - lo) : 0.0);
+    double checksum = 0.0;
+    for (double x : scaled) checksum += x;
+    (void)checksum;
+}
+
+void compute_manhattan_distance() {
+    int ax[5] = {1, 4, -2, 7, 0};
+    int ay[5] = {3, -1, 5, 2, 8};
+    long long distance = 0;
+    for (int i = 0; i < 5; ++i) {
+        int d = ax[i] - ay[i];
+        distance += d < 0 ? -d : d;
+    }
+    (void)distance;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -309,6 +331,8 @@ int main() {
     compute_dot_product_int();
     first_repeating_character();
     invert_modulo_prime_by_fermat();
+    normalize_min_max();
+    compute_manhattan_distance();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
