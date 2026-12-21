@@ -272,6 +272,42 @@ void compute_manhattan_distance() {
     (void)distance;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void simplify_unix_path() {
+    std::string path = "/home//user/./docs/../pics/";
+    std::vector<std::string> dirs;
+    std::string part;
+    path += '/';
+    for (char ch : path) {
+        if (ch != '/') { part += ch; continue; }
+        if (part == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!part.empty() && part != ".") dirs.push_back(part);
+        part.clear();
+    }
+    std::string canonical;
+    for (const std::string& d : dirs) canonical += "/" + d;
+    if (canonical.empty()) canonical = "/";
+    int result = static_cast<int>(canonical.size() + dirs.size());
+    (void)result;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -305,6 +341,8 @@ int main() {
     invert_modulo_prime_by_fermat();
     normalize_min_max();
     compute_manhattan_distance();
+    simulate_combination_lock();
+    simplify_unix_path();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
