@@ -308,6 +308,32 @@ void simplify_unix_path() {
     (void)result;
 }
 
+void rot13_transform_text() {
+    std::string text = "Hello, ROT13 World";
+    for (char& c : text) {
+        char base = 0;
+        if (c >= 'a' && c <= 'z') base = 'a';
+        else if (c >= 'A' && c <= 'Z') base = 'A';
+        if (base != 0) c = static_cast<char>(base + (c - base + 13) % 26);
+    }
+    std::size_t letters = 0;
+    for (char c : text) if ((c | 32) >= 'a' && (c | 32) <= 'z') ++letters;
+    (void)letters;
+}
+
+void compute_covariance_value() {
+    int xs[6] = {65, 70, 72, 80, 85, 90};
+    int ys[6] = {150, 160, 158, 170, 175, 182};
+    double mx = 0.0, my = 0.0;
+    for (int i = 0; i < 6; ++i) { mx += xs[i]; my += ys[i]; }
+    mx /= 6.0;
+    my /= 6.0;
+    double cov = 0.0;
+    for (int i = 0; i < 6; ++i) cov += (xs[i] - mx) * (ys[i] - my);
+    cov /= 5.0;
+    (void)cov;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -343,6 +369,8 @@ int main() {
     compute_manhattan_distance();
     simulate_combination_lock();
     simplify_unix_path();
+    rot13_transform_text();
+    compute_covariance_value();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
