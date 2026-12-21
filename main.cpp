@@ -334,6 +334,42 @@ void compute_covariance_value() {
     (void)cov;
 }
 
+void locate_single_missing_number() {
+    std::vector<unsigned int> present = {0u, 1u, 2u, 3u, 5u, 6u, 7u};
+    unsigned int combined = 0u;
+    for (unsigned int i = 0; i <= present.size(); ++i) {
+        combined ^= i;
+    }
+    for (unsigned int value : present) {
+        combined ^= value;
+    }
+    unsigned int result = combined;
+    (void)result;
+}
+
+void encode_base58_number() {
+    const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    std::vector<unsigned int> bytes = {0u, 0u, 57u, 200u, 13u};
+    std::size_t leading_zeros = 0; std::string encoded;
+    while (leading_zeros < bytes.size() && bytes[leading_zeros] == 0u) ++leading_zeros;
+    std::vector<unsigned int> work(bytes);
+    bool nonzero = leading_zeros < work.size();
+    while (nonzero) {
+        unsigned int remainder = 0u;
+        nonzero = false;
+        for (std::size_t i = leading_zeros; i < work.size(); ++i) {
+            unsigned int current = remainder * 256u + work[i];
+            work[i] = current / 58u;
+            remainder = current % 58u;
+            if (work[i] != 0u) nonzero = true;
+        }
+        encoded.insert(encoded.begin(), alphabet[remainder]);
+    }
+    encoded.insert(0, leading_zeros, '1');
+    std::size_t result = encoded.size() * 100 + static_cast<unsigned char>(encoded[0]);
+    (void)result;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -371,6 +407,8 @@ int main() {
     simplify_unix_path();
     rot13_transform_text();
     compute_covariance_value();
+    locate_single_missing_number();
+    encode_base58_number();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
