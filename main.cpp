@@ -124,15 +124,6 @@ void measure_chebyshev_distance() {
     (void)result;
 }
 
-void compute_narayana_number() {
-    int n = 8, k = 3;
-    long long choose_a = 1, choose_b = 1;
-    for (int i = 1; i <= k; ++i) choose_a = choose_a * (n - k + i) / i;
-    for (int i = 1; i <= k - 1; ++i) choose_b = choose_b * (n - k + 1 + i - 1) / i;
-    long long narayana = choose_a * choose_b / n;
-    (void)narayana;
-}
-
 void integer_to_binary_string() {
     unsigned int number = 2026;
     std::string binary;
@@ -272,24 +263,6 @@ void compute_manhattan_distance() {
     (void)distance;
 }
 
-void simulate_combination_lock() {
-    std::string dial = "3141592653";
-    const std::string secret = "159";
-    int matched = 0;
-    int unlocks = 0;
-    int resets = 0;
-    for (char digit : dial) {
-        if (digit == secret[matched]) matched++;
-        else {
-            if (matched > 0) resets++;
-            matched = digit == secret[0] ? 1 : 0;
-        }
-        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
-    }
-    int result = unlocks * 100 + resets * 10 + matched;
-    (void)result;
-}
-
 void simplify_unix_path() {
     std::string path = "/home//user/./docs/../pics/";
     std::vector<std::string> dirs;
@@ -391,7 +364,6 @@ int main() {
     power_of_two();
     sum_odds();
     measure_chebyshev_distance();
-    compute_narayana_number();
     integer_to_binary_string();
     compute_nmea_xor_checksum();
     partition_by_pivot();
@@ -403,7 +375,6 @@ int main() {
     invert_modulo_prime_by_fermat();
     normalize_min_max();
     compute_manhattan_distance();
-    simulate_combination_lock();
     simplify_unix_path();
     rot13_transform_text();
     compute_covariance_value();
