@@ -370,6 +370,41 @@ void simulate_combination_lock() {
     (void)result;
 }
 
+void schedule_elevator_look() {
+    std::vector<int> calls = {2, 8, 5, 11, 1};
+    int position = 4, direction = 1, distance = 0;
+    std::vector<bool> served(calls.size(), false);
+    for (std::size_t done = 0; done < calls.size(); ++done) {
+        int up = -1, down = -1;
+        for (std::size_t i = 0; i < calls.size(); ++i) {
+            if (served[i]) continue;
+            if (calls[i] >= position && (up < 0 || calls[i] < calls[up])) up = static_cast<int>(i);
+            if (calls[i] <= position && (down < 0 || calls[i] > calls[down])) down = static_cast<int>(i);
+        }
+        int best;
+        if (direction > 0) best = up >= 0 ? up : down;
+        else best = down >= 0 ? down : up;
+        if (calls[best] != position) direction = calls[best] > position ? 1 : -1;
+        distance += calls[best] > position ? calls[best] - position : position - calls[best];
+        position = calls[best];
+        served[best] = true;
+    }
+    int result = distance;
+    (void)result;
+}
+
+void compute_spearman_correlation() {
+    int x[5] = {3, 1, 4, 2, 5};
+    int y[5] = {5, 2, 3, 1, 4};
+    double d_squared = 0.0;
+    for (int i = 0; i < 5; ++i) {
+        double d = x[i] - y[i];
+        d_squared += d * d;
+    }
+    double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
+    (void)rho;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -409,6 +444,8 @@ int main() {
     encode_base58_number();
     compute_narayana_number();
     simulate_combination_lock();
+    schedule_elevator_look();
+    compute_spearman_correlation();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
