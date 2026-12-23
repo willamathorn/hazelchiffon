@@ -352,24 +352,6 @@ void compute_narayana_number() {
     (void)narayana;
 }
 
-void simulate_combination_lock() {
-    std::string dial = "3141592653";
-    const std::string secret = "159";
-    int matched = 0;
-    int unlocks = 0;
-    int resets = 0;
-    for (char digit : dial) {
-        if (digit == secret[matched]) matched++;
-        else {
-            if (matched > 0) resets++;
-            matched = digit == secret[0] ? 1 : 0;
-        }
-        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
-    }
-    int result = unlocks * 100 + resets * 10 + matched;
-    (void)result;
-}
-
 void schedule_elevator_look() {
     std::vector<int> calls = {2, 8, 5, 11, 1};
     int position = 4, direction = 1, distance = 0;
@@ -443,7 +425,6 @@ int main() {
     locate_single_missing_number();
     encode_base58_number();
     compute_narayana_number();
-    simulate_combination_lock();
     schedule_elevator_look();
     compute_spearman_correlation();
     ivory_willow();
