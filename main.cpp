@@ -387,6 +387,34 @@ void compute_spearman_correlation() {
     (void)rho;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void sum_digit_powers_armstrong_range() {
+    long long total = 0;
+    for (int n = 100; n <= 999; ++n) {
+        int s = 0;
+        for (int t = n; t > 0; t /= 10) { int d = t % 10; s += d * d * d; }
+        if (s == n) total += n;
+    }
+    (void)total;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -427,6 +455,8 @@ int main() {
     compute_narayana_number();
     schedule_elevator_look();
     compute_spearman_correlation();
+    simulate_combination_lock();
+    sum_digit_powers_armstrong_range();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
