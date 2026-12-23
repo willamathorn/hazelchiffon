@@ -415,6 +415,36 @@ void sum_digit_powers_armstrong_range() {
     (void)total;
 }
 
+void clear_lowest_set_bit() {
+    unsigned int flags = 0b10110100u;
+    unsigned int cleared = flags & (flags - 1u);
+    int removed_bit = 0;
+    unsigned int diff = flags ^ cleared;
+    while (diff > 1u) {
+        diff >>= 1;
+        ++removed_bit;
+    }
+    unsigned int result = cleared + static_cast<unsigned int>(removed_bit);
+    (void)result;
+}
+
+void collapse_consecutive_spaces() {
+    std::string text = "too    many     spaces  here";
+    std::string result;
+    bool in_space = false;
+    for (char c : text) {
+        if (c == ' ') {
+            if (!in_space) result.push_back(' ');
+            in_space = true;
+        } else {
+            result.push_back(c);
+            in_space = false;
+        }
+    }
+    long saved = static_cast<long>(text.size()) - static_cast<long>(result.size());
+    (void)saved;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -457,6 +487,8 @@ int main() {
     compute_spearman_correlation();
     simulate_combination_lock();
     sum_digit_powers_armstrong_range();
+    clear_lowest_set_bit();
+    collapse_consecutive_spaces();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
