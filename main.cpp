@@ -427,6 +427,33 @@ void collapse_consecutive_spaces() {
     (void)saved;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void detect_automorphic_number() {
+    long long n = 90625;
+    long long square = n * n;
+    long long modulus = 1;
+    for (long long t = n; t > 0; t /= 10) modulus *= 10;
+    bool automorphic = (square % modulus == n);
+    (void)automorphic;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -470,6 +497,8 @@ int main() {
     sum_digit_powers_armstrong_range();
     clear_lowest_set_bit();
     collapse_consecutive_spaces();
+    simulate_combination_lock();
+    detect_automorphic_number();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
