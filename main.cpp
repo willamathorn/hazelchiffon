@@ -454,6 +454,36 @@ void detect_automorphic_number() {
     (void)automorphic;
 }
 
+void count_grid_neighbors_occupied() {
+    int grid[4][4] = {{0, 1, 0, 0}, {1, 1, 0, 1}, {0, 0, 1, 0}, {1, 0, 1, 1}};
+    int row = 1, col = 1;
+    int neighbors = 0;
+    for (int dr = -1; dr <= 1; ++dr) {
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) continue;
+            int r = row + dr, c = col + dc;
+            if (r >= 0 && r < 4 && c >= 0 && c < 4) {
+                neighbors += grid[r][c];
+            }
+        }
+    }
+    int result = neighbors;
+    (void)result;
+}
+
+void test_single_power_of_two() {
+    unsigned int candidates[5] = {16u, 18u, 0u, 1024u, 7u};
+    int powers = 0;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int v = candidates[i];
+        if (v != 0u && (v & (v - 1u)) == 0u) {
+            ++powers;
+        }
+    }
+    int result = powers;
+    (void)result;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -499,6 +529,8 @@ int main() {
     collapse_consecutive_spaces();
     simulate_combination_lock();
     detect_automorphic_number();
+    count_grid_neighbors_occupied();
+    test_single_power_of_two();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
