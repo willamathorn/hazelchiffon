@@ -55,15 +55,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void swap_values() {
-    int a = 5, b = 11;
-    int tmp = a;
-    a = b;
-    b = tmp;
-    (void)a;
-    (void)b;
-}
-
 void is_prime() {
     int n = 97;
     bool prime = (n > 1);
@@ -378,16 +369,6 @@ void compute_spearman_correlation() {
     (void)rho;
 }
 
-void sum_digit_powers_armstrong_range() {
-    long long total = 0;
-    for (int n = 100; n <= 999; ++n) {
-        int s = 0;
-        for (int t = n; t > 0; t /= 10) { int d = t % 10; s += d * d * d; }
-        if (s == n) total += n;
-    }
-    (void)total;
-}
-
 void clear_lowest_set_bit() {
     unsigned int flags = 0b10110100u;
     unsigned int cleared = flags & (flags - 1u);
@@ -470,7 +451,6 @@ int main() {
     gcd_triple();
     balanced_sum();
     vector_reverse();
-    swap_values();
     is_prime();
     merge_text();
     parity_count();
@@ -496,7 +476,6 @@ int main() {
     encode_base58_number();
     schedule_elevator_look();
     compute_spearman_correlation();
-    sum_digit_powers_armstrong_range();
     clear_lowest_set_bit();
     collapse_consecutive_spaces();
     detect_automorphic_number();
