@@ -438,6 +438,33 @@ void test_single_power_of_two() {
     (void)result;
 }
 
+void compute_narayana_number() {
+    int n = 8, k = 3;
+    long long choose_a = 1, choose_b = 1;
+    for (int i = 1; i <= k; ++i) choose_a = choose_a * (n - k + i) / i;
+    for (int i = 1; i <= k - 1; ++i) choose_b = choose_b * (n - k + 1 + i - 1) / i;
+    long long narayana = choose_a * choose_b / n;
+    (void)narayana;
+}
+
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
 extern "C" int prime_signal();
 extern "C" void ivory_willow();
 extern "C" void subtle_ripple();
@@ -481,6 +508,8 @@ int main() {
     detect_automorphic_number();
     count_grid_neighbors_occupied();
     test_single_power_of_two();
+    compute_narayana_number();
+    simulate_combination_lock();
     ivory_willow();
     subtle_ripple();
     lunar_signal();
